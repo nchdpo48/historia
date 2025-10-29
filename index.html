@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justicialista: El Contador de Lealtad</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f7f7f7; color: #333; padding: 20px; }
+        h1 { color: #004d99; text-align: center; border-bottom: 3px solid #ffd700; padding-bottom: 10px; }
+        .tablero-container { overflow-x: auto; }
+        .tablero { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .tablero th, .tablero td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        .tablero th { background-color: #004d99; color: white; }
+        .tablero td { background-color: white; font-weight: bold; }
+        .emblema-ganado { background-color: #4CAF50 !important; color: white; } /* Verde para emblema ganado */
+        .emblema-vacio { background-color: #ff9999 !important; color: #333; } /* Rojo/Rosa para emblema faltante */
+        .victoria { background-color: #ffd700 !important; color: #004d99; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+    <h1>🇦🇷 Justicialista: El Contador de Lealtad (Puntos) 🏆</h1>
+    <p style="text-align: center; font-style: italic;">Marca las casillas (o añade un ✅) cuando un jugador gane un Emblema.</p>
+
+    <div class="tablero-container">
+        <table class="tablero">
+            <thead>
+                <tr>
+                    <th>JUGADOR</th>
+                    <th>⚙ Doctrina</th>
+                    <th>⏳ Historia</th>
+                    <th>🗣 Figuras</th>
+                    <th>📚 Cultura</th>
+                    <th>🏭 Economía</th>
+                    <th>🌹 Evita</th>
+                    <th>TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>*Compañero/a 1*</td>
+                    <td id="j1-e1" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-e2" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-e3" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-e4" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-e5" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-e6" onclick="marcarEmblema(this)"></td>
+                    <td id="j1-total">0</td>
+                </tr>
+                <tr>
+                    <td>*Compañero/a 2*</td>
+                    <td id="j2-e1" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-e2" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-e3" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-e4" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-e5" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-e6" onclick="marcarEmblema(this)"></td>
+                    <td id="j2-total">0</td>
+                </tr>
+                <tr>
+                    <td>*Compañero/a 3*</td>
+                    <td id="j3-e1" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-e2" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-e3" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-e4" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-e5" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-e6" onclick="marcarEmblema(this)"></td>
+                    <td id="j3-total">0</td>
+                </tr>
+                <tr>
+                    <td>*Compañero/a 4*</td>
+                    <td id="j4-e1" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-e2" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-e3" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-e4" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-e5" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-e6" onclick="marcarEmblema(this)"></td>
+                    <td id="j4-total">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function marcarEmblema(cell) {
+            // Alterna entre "ganado" y "vacío"
+            if (cell.classList.contains('emblema-ganado')) {
+                cell.classList.remove('emblema-ganado');
+                cell.innerHTML = '';
+            } else {
+                cell.classList.add('emblema-ganado');
+                cell.innerHTML = '✅'; // Símbolo de ganado
+            }
+            
+            // Actualizar el total
+            actualizarTotal(cell);
+        }
+
+        function actualizarTotal(cell) {
+            // Obtener la fila (tr) del jugador
+            const row = cell.parentNode;
+            
+            // Contar cuántos emblemas tiene el jugador (celdas con la clase 'emblema-ganado')
+            const emblemasGanados = row.querySelectorAll('.emblema-ganado').length;
+            
+            // La última celda de la fila es el TOTAL
+            const totalCell = row.cells[row.cells.length - 1];
+            totalCell.textContent = emblemasGanados;
+
+            // Verificar si el jugador gana (6 emblemas)
+            if (emblemasGanados >= 6) {
+                totalCell.classList.add('victoria');
+                totalCell.textContent = '¡TRIUNFO JUSTICIALISTA! 🥇';
+                alert(row.cells[0].textContent + ' ha logrado el TRIUNFO JUSTICIALISTA. ¡Es el ganador/a!');
+            } else {
+                 totalCell.classList.remove('victoria');
+            }
+        }
+    </script>
+
+</body>
+</html>
